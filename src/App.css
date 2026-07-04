@@ -16,7 +16,7 @@ body{
   padding: 1rem;
 }
 
-.navBar{
+.navbar{
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -292,4 +292,129 @@ body{
 
 .task-delete:hover {
   color: #E84B12;
+}
+
+/* Progress Styles */
+
+.page{
+  padding: 0.5rem 0;
+}
+
+.page-title{
+  font-size: 22px;
+  font-weight: 700;
+  color: #C0350A;
+  margin-bottom: 1rem;
+}
+
+.page-sub{
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.progress-card{
+  background: #FFF;
+  border: 1px solid #C0350A;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.progress-card-title{
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.weekly-bar-chart{
+  display:flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 80px;
+}
+
+.bar-col{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.bar{
+  width: 100%;
+  background: linear-gradient(to top, #E84B12, #FFB703);
+  border-radius: 4px;
+  min-height: 4px;
+  border-radius: 4px 4px 0 0;
+}
+
+.bar-label{
+  font-size: 12px;
+  color: #888;
+}
+
+.streak-row{
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.streak-dot{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.streak-dot::before{
+  content: '';
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f0e0d0;
+}
+
+.streak-dot.active::before{
+  background: linear-gradient(135deg, #E84B12, #FFB703);
+}
+
+.streak-day{
+  font-size: 12px;
+  color: #888;
+}
+
+.tasks-summary{
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.tasks-summary-number{
+  font-size: 42px;
+  font-weight: 700;
+  color: #E84B12;
+}
+
+.tasks-summary-label{
+  font-size: 14px;
+  color: #888;
+}
+
+.progress-empty{
+  font-size: 14px;
+  color: #888;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.completed-task{
+  font-size: 14px;
+  color: #1a1a1a;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0e0d0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }

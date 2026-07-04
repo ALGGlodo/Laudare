@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 
 function Navbar() {
     return (
-        <nav className = "navBar">
+        <nav className = "navbar">
             <span className="navbar-logo">Laudare</span>
             <div className="navbar-links">
-                <a href="#">Planner</a>
-                <a href="#">Progress</a>
-                <a href="#">Profile</a>
+                <Link to="/">Planner</Link>
+                <Link to="/progress">Progress</Link>
+                <Link to="/profile">Profile</Link>
             </div>
         </nav>
     )
