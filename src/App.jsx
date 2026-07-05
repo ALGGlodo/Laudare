@@ -35,7 +35,7 @@ function App() {
           </>
         } />
         <Route path="/progress" element={<Progress tasks={tasks} />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/profile" element={<Profile tasks={tasks} />} />
       </Routes>
     </div>
   )
