@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import './App.css'
 import Navbar from './components/Navbar'
@@ -10,12 +10,41 @@ import Progress from './pages/Progress'
 import Profile from './pages/Profile'
 
 function App() {
-  const [tasks, setTasks] = useState([
-    { id: 1, name: 'Review notes from Chapter 3', tag: 'Thesis', done: false },
-    { id: 2, name: 'Submit Activity from Subject: P.E', tag: 'Subject', done: false }
-  ])
+ const [tasks, setTasks] = useState ([])
 
-  const tasksDone = tasks.filter(t => t.done).length
+  const [sessions, setSessions] = useState(() => {
+    return Number(localStorage.getItem('sessions')) || 0
+  })
+
+  const [streak, setStreak] = useState(() => {
+    return Number(localStorage.getItem('streak')) || 0
+  })
+
+  useEffect(() => {
+    const today = new Date().toDateString()
+    const lastVisit = localStorage.getItem('lastVisit')
+
+  if (lastVisit === today) return
+
+  if (lastVisit === new Date(Date.now() - 86400000).toDateString()) {
+    const newStreak = streak + 1
+    setStreak(newStreak)
+    localStorage.setItem('streak', newStreak)
+  } else {
+    setStreak(0)
+    localStorage.setItem('streak', 0)
+  }
+
+  localStorage.setItem('lastVisit', today)
+}, [])
+
+function handleStartSession() {
+  const newSessions = sessions + 1
+  setSessions(newSessions)
+  localStorage.setItem('sessions', newSessions)
+}
+
+const tasksDone = tasks.filter(t => t.done).length
 
   return (
     <div className="app">
@@ -23,13 +52,13 @@ function App() {
       <Routes>
         <Route path="/" element={
           <>
-            <Hero />
+            <Hero onStart={handleStartSession} />
             <Nudge />
             <Stats
               tasksDone={tasksDone}
               tasksTotal={tasks.length}
-              streak={5}
-              sessions={12}
+              streak={streak}
+              sessions={sessions}
             />
             <Planner onTasksChange={setTasks} />
           </>

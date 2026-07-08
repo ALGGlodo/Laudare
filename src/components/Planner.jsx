@@ -3,10 +3,7 @@ import { useState } from 'react'
 const TAGS = ['Thesis', 'Subject', 'Projects', 'Personal', 'Other']
 
 function Planner({ onTasksChange }) {
-  const [tasks, setTasks] = useState([
-    { id: 1, name: 'Review notes from Chapter 3', tag: 'Thesis', done: false },
-    { id: 2, name: 'Submit Activity from Subject: P.E', tag: 'Subject', done: false },
-  ])
+  const [tasks, setTasks] = useState ([])
   const [input, setInput] = useState('')
   const [tag, setTag] = useState('Personal')
 
