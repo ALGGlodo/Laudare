@@ -1,9 +1,24 @@
+import { useEffect, useState } from 'react'
+
 function Progress({tasks}) {
     const done = tasks.filter(t => t.done)
     const total = tasks.length
 
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-    const weeklyData = ['2', '3', '1', '4', '2', '0', done.length]
+    
+    const [weeklyData, setWeeklyData] = useState([0, 0, 0, 0, 0, 0, 0])
+
+    useEffect(() => {
+        const todayIndex = (new Date().getDay() + 6) % 7 // Adjusting to make Monday index 0
+
+        const saved = JSON.parse(localStorage.getItem('weeklyData')) || [0, 0, 0, 0, 0, 0, 0]
+
+        saved[todayIndex] = done.length
+
+        localStorage.setItem('weeklyData', JSON.stringify(saved))
+
+        setWeeklyData(saved)
+    }, [done.length])
 
     return(
         <div className="page">
