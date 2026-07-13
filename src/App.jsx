@@ -6,8 +6,8 @@ import Hero from './components/Hero'
 import Nudge from './components/Nudge'
 import Stats from './components/Stats'
 import Planner from './components/Planner'
-import Progress from './pages/Progress'
-import Profile from './pages/Profile'
+import Progress from './Pages/Progress'
+import Profile from './Pages/Profile'
 
 function App() {
  const [tasks, setTasks] = useState ([])
